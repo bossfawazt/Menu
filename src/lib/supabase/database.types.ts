@@ -1039,8 +1039,14 @@ isOneToOne: false
 "get_org_entitlements":
 { Args: { "p_org": string }; Returns: Json
                            },
+"get_public_contact":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "get_public_menu":
 { Args: { "p_branch"?: string,"p_slug": string }; Returns: Json
+                           },
+"get_public_plans":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "get_table_by_token":
 { Args: { "p_slug": string,"p_token": string }; Returns: Json
