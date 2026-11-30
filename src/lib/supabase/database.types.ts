@@ -470,6 +470,12 @@ isOneToOne: false
       referencedRelation: "organizations"
       referencedColumns: ["id"]
     },{
+      foreignKeyName: "organization_members_profile_fk"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "organization_members_role_key_fkey"
       columns: ["role_key"]
 isOneToOne: false
@@ -922,6 +928,12 @@ isOneToOne: false
                   }
                   Relationships: [
                     {
+      foreignKeyName: "support_messages_author_profile_fk"
+      columns: ["author_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "support_messages_org_id_ticket_id_fkey"
       columns: ["org_id","ticket_id"]
 isOneToOne: false
@@ -1029,6 +1041,9 @@ isOneToOne: false
                            },
 "get_public_menu":
 { Args: { "p_branch"?: string,"p_slug": string }; Returns: Json
+                           },
+"get_table_by_token":
+{ Args: { "p_slug": string,"p_token": string }; Returns: Json
                            },
 "invite_member":
 { Args: { "p_all_branches": boolean,"p_branch_ids": (string)[],"p_email": string,"p_org": string,"p_role": string }; Returns: Json

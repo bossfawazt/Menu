@@ -16,7 +16,8 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts",
-    "admin:grant": "tsx scripts/grant-platform-role.ts"
+    "admin:grant": "tsx scripts/grant-platform-role.ts",
+    "db:seed:dev": "tsx scripts/seed-dev.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

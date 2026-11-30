@@ -5,7 +5,7 @@
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
-import type { Database } from "@/lib/supabase/database.types";
+import type { Database, Json } from "@/lib/supabase/database.types";
 
 export type DB = SupabaseClient<Database>;
 
@@ -100,7 +100,7 @@ export async function seedMenu(org: TestOrg) {
   };
 }
 
-export function orderPayload(org: TestOrg, items: unknown[], extra: Record<string, unknown> = {}) {
+export function orderPayload(org: TestOrg, items: Json[], extra: Record<string, Json> = {}): { [k: string]: Json; idempotency_key: string } {
   return {
     idempotency_key: randomUUID(), device_id: randomUUID(), order_type: "pickup", branch_id: org.branchId,
     customer_name: "Test Customer", items, ...extra,

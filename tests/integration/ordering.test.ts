@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { randomUUID } from "node:crypto";
+import type { Json } from "@/lib/supabase/database.types";
 import { admin, anon, createOrg, orderPayload, seedMenu, setPlan, type TestOrg } from "./helpers";
 
 let R: TestOrg;
@@ -7,7 +8,7 @@ let m: Awaited<ReturnType<typeof seedMenu>>;
 
 type PlaceResult = { order_number: number; public_token: string; total_minor: number; duplicate: boolean };
 
-async function place(p: Record<string, unknown>) {
+async function place(p: { [k: string]: Json }) {
   return anon().rpc("place_order", { p_slug: R.slug, p });
 }
 
