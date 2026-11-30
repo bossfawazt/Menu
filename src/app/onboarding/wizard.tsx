@@ -51,7 +51,7 @@ export function OnboardingWizard({ plans, emailVerified }: { plans: Plan[]; emai
 
   useEffect(() => {
     if (!slug || slug.length < 3) {
-      setSlugState("idle"); // eslint-disable-line react-hooks/set-state-in-effect -- derived async validation state
+      setSlugState("idle");  
       return;
     }
     setSlugState("checking");

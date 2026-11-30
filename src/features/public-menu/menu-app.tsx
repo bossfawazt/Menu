@@ -500,10 +500,7 @@ function CartSheet({ themeVars, open, onOpenChange, cart, setCart, menu, branch,
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   // One idempotency key per checkout attempt; retried submissions reuse it so no duplicate orders.
-  const idemKey = useRef<string>("");
-  const cartSig = JSON.stringify(cart.map((l) => [l.key, l.quantity])) + JSON.stringify(customer) + (branch?.id ?? "");
-  const lastSig = useRef("");
-  if (lastSig.current !== cartSig) { lastSig.current = cartSig; idemKey.current = ""; }
+  const idem = useRef<{ sig: string; key: string }>({ sig: "", key: "" });
 
   useEffect(() => {
     try {
@@ -519,10 +516,13 @@ function CartSheet({ themeVars, open, onOpenChange, cart, setCart, menu, branch,
     if (!branch) { onPickBranch(); return; }
     if (menu.settings.require_customer_name && !customer.name.trim()) { setError(d.errors.name_required); return; }
     if (menu.settings.require_customer_phone && !customer.phone.trim()) { setError(d.errors.phone_required); return; }
-    idemKey.current ||= crypto.randomUUID();
+    // Same cart + details => same key (double taps / retries are deduplicated by the database).
+    const sig = JSON.stringify(cart.map((l) => [l.key, l.quantity])) + JSON.stringify(customer) + branch.id;
+    if (idem.current.sig !== sig) idem.current = { sig, key: crypto.randomUUID() };
+    const idempotencyKey = idem.current.key;
     start(async () => {
       const r = await placeOrderAction(menu.org.slug, {
-        idempotency_key: idemKey.current, device_id: deviceId || crypto.randomUUID(),
+        idempotency_key: idempotencyKey, device_id: deviceId || crypto.randomUUID(),
         order_type: table ? "dine_in" : "pickup", branch_id: branch.id, table_token: table?.token,
         customer_name: customer.name || undefined, customer_phone: customer.phone || undefined,
         notes: menu.settings.allow_order_notes ? customer.notes || undefined : undefined, locale,
