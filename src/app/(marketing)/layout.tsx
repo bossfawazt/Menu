@@ -16,10 +16,10 @@ export default async function MarketingLayout({ children }: { children: React.Re
       <header className="sticky top-0 z-30 border-b border-border bg-surface/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
           <Logo />
-          <nav className="hidden flex-1 items-center justify-center gap-1 md:flex" aria-label="main">
+          <nav className="hidden flex-1 items-center justify-center gap-1 whitespace-nowrap lg:flex" aria-label="main">
             {links.map(([href, label]) => <a key={href} href={`/${href}`} className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-surface-muted hover:text-foreground">{label}</a>)}
           </nav>
-          <div className="ms-auto flex items-center gap-1 md:ms-0">
+          <div className="ms-auto flex items-center gap-1 lg:ms-0">
             <LanguageSwitcher compact />
             <ThemeToggle />
             {user ? (

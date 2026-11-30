@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { addMember, admin, anon, createOrg, createUser, orderPayload, seedMenu, setPlan, type TestOrg } from "./helpers";
+import { addMember, admin, anon, createOrg, createUser, orderPayload, seedMenu, setPlan, uniq, type TestOrg } from "./helpers";
 
 type PlaceResult = { public_token: string };
 
@@ -174,13 +174,13 @@ describe("subscription lifecycle", () => {
     expect(inv!.total_minor).toBe(9900 + 1485);
 
     // restaurant owner cannot record their own payment
-    const self = await P.owner.client.rpc("admin_record_payment", { p_invoice: inv!.id, p_method: "bank_transfer", p_reference: "TRX-1", p_notes: "" });
+    const self = await P.owner.client.rpc("admin_record_payment", { p_invoice: inv!.id, p_method: "bank_transfer", p_reference: `TRX-${uniq()}`, p_notes: "" });
     expect(self.error?.message).toBe("forbidden");
 
     // platform owner records a verified manual payment → plan activates
     const owner = await createUser("platform");
     await admin.from("platform_staff").insert({ user_id: owner.id, role: "platform_owner" });
-    const rec = await owner.client.rpc("admin_record_payment", { p_invoice: inv!.id, p_method: "bank_transfer", p_reference: "TRX-1", p_notes: "verified" });
+    const rec = await owner.client.rpc("admin_record_payment", { p_invoice: inv!.id, p_method: "bank_transfer", p_reference: `TRX-${uniq()}`, p_notes: "verified" });
     expect(rec.error).toBeNull();
     const { data: ent2 } = await P.owner.client.rpc("get_org_entitlements", { p_org: P.orgId });
     expect((ent2 as { plan: { code: string }; state: string }).plan.code).toBe("pro");

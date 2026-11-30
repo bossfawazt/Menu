@@ -1,3 +1,4 @@
+import { requirePlatformStaff } from "@/server/admin";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getI18n } from "@/i18n/server";
@@ -9,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 
 export default async function PaymentsPage() {
+  await requirePlatformStaff();
   const { d, locale } = await getI18n();
   const supabase = await createClient();
   const { data } = await supabase.from("payments").select("id, org_id, amount_minor, provider, provider_reference, method, status, paid_at, created_at, notes, organizations(name), invoices(number)").order("created_at", { ascending: false }).limit(300);

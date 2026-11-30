@@ -1,0 +1,7 @@
+packages:
+  - "."
+onlyBuiltDependencies:
+  - esbuild
+  - supabase
+  - sharp
+  - unrs-resolver

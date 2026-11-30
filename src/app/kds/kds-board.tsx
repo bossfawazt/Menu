@@ -83,13 +83,13 @@ export function KdsBoard({ orgId, orgName, branches, canManage }: { orgId: strin
     <div className={cn("flex min-h-dvh flex-col bg-background", flash && "animate-pulse-ring")}>
       <header className="flex flex-wrap items-center gap-2 border-b border-border bg-surface px-3 py-2">
         <Button asChild variant="ghost" size="icon-sm"><Link href="/dashboard" aria-label={d.common.back}><ArrowRight className="ltr:rotate-180" aria-hidden /></Link></Button>
-        <h1 className="text-lg font-bold">{d.kds.title} <span className="font-normal text-muted-foreground">· {orgName}</span></h1>
+        <h1 className="min-w-0 truncate text-lg font-bold">{d.kds.title} <span className="hidden font-normal text-muted-foreground sm:inline">· {orgName}</span></h1>
         <span role="status" className={cn("ms-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold", connected ? "bg-primary-soft text-primary-soft-foreground" : "bg-danger-soft text-danger-foreground")}>
           {connected ? <Wifi className="size-3.5" aria-hidden /> : <WifiOff className="size-3.5" aria-hidden />}
           {connected ? d.kds.synced : d.kds.offline}
         </span>
         {lastSync && <span className="hidden text-xs text-muted-foreground sm:inline">{fmt(d.kds.lastSync, { t: lastSync.toLocaleTimeString(locale === "ar" ? "ar-SA-u-nu-latn" : "en-GB") })}</span>}
-        <div className="ms-auto flex items-center gap-2">
+        <div className="ms-auto flex flex-wrap items-center justify-end gap-2">
           {branches.length > 1 && (
             <NativeSelect className="h-10 w-auto" value={branch} aria-label={d.common.branch}
               onChange={(e) => { setBranch(e.target.value); try { localStorage.setItem(BRANCH_KEY, e.target.value); } catch { /* ignore */ } }}>

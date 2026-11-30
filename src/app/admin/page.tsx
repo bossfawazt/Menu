@@ -1,3 +1,4 @@
+import { requirePlatformStaff } from "@/server/admin";
 import { AlertTriangle, Ban, CalendarClock, CreditCard, Receipt, Repeat, Store, TrendingDown, TrendingUp, UserPlus, Wallet, Clock } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getI18n } from "@/i18n/server";
@@ -16,6 +17,7 @@ export type Metrics = {
 };
 
 export default async function AdminHome() {
+  await requirePlatformStaff();
   const { d, locale } = await getI18n();
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("admin_platform_metrics");

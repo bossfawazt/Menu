@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Bell, Check, ChevronsUpDown, ExternalLink, Lock, LogOut, Menu as MenuIcon, MoreHorizontal, Plus, Shield } from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
@@ -167,6 +167,7 @@ function NotificationBell({ userId, initial }: { userId: string; initial: number
 
 function UserMenu({ email, roleLabel, isPlatformStaff }: { email: string; roleLabel: string; isPlatformStaff: boolean }) {
   const { d } = useI18n();
+  const signOutRef = useRef<HTMLFormElement>(null);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-bold uppercase text-primary-foreground" aria-label={email}>
@@ -183,12 +184,12 @@ function UserMenu({ email, roleLabel, isPlatformStaff }: { email: string; roleLa
             <Link href="/admin"><Shield aria-hidden />{d.nav.adminPanel}</Link>
           </DropdownMenuItem>
         )}
-        <DropdownMenuItem asChild>
-          <form action="/auth/signout" method="post" className="w-full">
-            <button type="submit" className="flex w-full items-center gap-2"><LogOut className="size-4" aria-hidden />{d.common.signOut}</button>
-          </form>
+        {/* The form lives outside the menu: Radix unmounts menu items on select. */}
+        <DropdownMenuItem onSelect={() => signOutRef.current?.requestSubmit()}>
+          <LogOut aria-hidden />{d.common.signOut}
         </DropdownMenuItem>
       </DropdownMenuContent>
+      <form ref={signOutRef} action="/auth/signout" method="post" className="hidden" />
     </DropdownMenu>
   );
 }

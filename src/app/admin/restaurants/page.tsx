@@ -1,3 +1,4 @@
+import { requirePlatformStaff } from "@/server/admin";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getI18n } from "@/i18n/server";
@@ -14,6 +15,7 @@ type Row = { id: string; name: string; slug: string; status: "active" | "suspend
   branches_count: number; products_count: number; orders_count: number; current_period_end: string | null };
 
 export default async function RestaurantsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  await requirePlatformStaff();
   const { d, locale } = await getI18n();
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);

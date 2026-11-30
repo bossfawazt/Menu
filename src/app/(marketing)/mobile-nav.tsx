@@ -10,7 +10,7 @@ export function MobileNav({ links }: { links: { href: string; label: string }[] 
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="ghost" size="icon-sm" className="md:hidden" onClick={() => setOpen(true)} aria-label={d.common.menu}><Menu aria-hidden /></Button>
+      <Button variant="ghost" size="icon-sm" className="lg:hidden" onClick={() => setOpen(true)} aria-label={d.common.menu}><Menu aria-hidden /></Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent side="start" closeLabel={d.common.close}>
           <DialogTitle className="p-5 pb-2">{d.common.menu}</DialogTitle>

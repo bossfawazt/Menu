@@ -1,3 +1,4 @@
+import { requirePlatformStaff } from "@/server/admin";
 import { createClient } from "@/lib/supabase/server";
 import { getI18n } from "@/i18n/server";
 import { formatMoney } from "@/lib/format";
@@ -8,6 +9,7 @@ import { SimpleBarChart } from "@/features/reports/charts";
 import type { Metrics } from "../page";
 
 export default async function AdminReportsPage() {
+  await requirePlatformStaff();
   const { d, locale } = await getI18n();
   const supabase = await createClient();
   const { data } = await supabase.rpc("admin_platform_metrics");

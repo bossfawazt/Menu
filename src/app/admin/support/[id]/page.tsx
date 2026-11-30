@@ -1,3 +1,4 @@
+import { requirePlatformStaff } from "@/server/admin";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/i18n/server";
 import { PageHeader } from "@/components/shared/page-header";
@@ -7,6 +8,7 @@ import { loadThread } from "@/features/support/load-thread";
 import { TicketControls } from "./ticket-controls";
 
 export default async function AdminTicketPage({ params }: { params: Promise<{ id: string }> }) {
+  await requirePlatformStaff();
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const { d } = await getI18n();

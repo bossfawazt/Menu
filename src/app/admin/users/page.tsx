@@ -1,3 +1,4 @@
+import { requirePlatformStaff } from "@/server/admin";
 import { createClient } from "@/lib/supabase/server";
 import { getI18n } from "@/i18n/server";
 import { formatDate } from "@/lib/format";
@@ -11,6 +12,7 @@ type U = { id: string; email: string; full_name: string | null; created_at: stri
   memberships: { org_name: string; role: string; status: string }[] | null };
 
 export default async function UsersPage({ searchParams }: { searchParams: Promise<{ q?: string; page?: string }> }) {
+  await requirePlatformStaff();
   const { d, locale } = await getI18n();
   const sp = await searchParams;
   const supabase = await createClient();

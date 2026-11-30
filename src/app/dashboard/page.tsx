@@ -12,6 +12,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { PeriodFilter } from "@/features/reports/period-filter";
+import { FormMessage } from "@/components/shared/form-message";
 import { SalesChart } from "@/features/reports/charts";
 import { statusVariant, type OrderStatus } from "@/features/orders/status";
 
@@ -65,6 +66,8 @@ export default async function DashboardHome({ searchParams }: { searchParams: Pr
         description={d.dashboard.overview}
         actions={<PeriodFilter branches={(branches ?? []).map((b) => ({ id: b.id, name: pickText(b.name_ar, b.name_en, locale) }))} />}
       />
+
+      {sp.denied && <FormMessage className="mb-4">{d.common.accessDenied}</FormMessage>}
 
       {doneCount < steps.length && ctx.can("menu.manage") && (
         <Card className="mb-5">

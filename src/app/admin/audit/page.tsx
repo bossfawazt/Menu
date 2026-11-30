@@ -1,3 +1,4 @@
+import { requirePlatformStaff } from "@/server/admin";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getI18n } from "@/i18n/server";
@@ -8,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 
 export default async function AuditPage({ searchParams }: { searchParams: Promise<{ page?: string; admin?: string }> }) {
+  await requirePlatformStaff();
   const { d, locale } = await getI18n();
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);
