@@ -1,11 +1,13 @@
 # PROGRESS — read this first in a new session
 
-_Last updated: 2026-11-30_
+_Last updated: 2026-12-01_
 
 ## Where things are
-- Code lives in this repo (built in `/home/user/menusaas` during the first session).
-- Database: **local Supabase only** (Docker). No cloud project has been created or migrated. 13 migrations in `supabase/migrations`.
-- Not deployed anywhere. No payment gateway, SMTP or SMS provider connected.
+- Repo: github.com/bossfawazt/menu (branch `main`).
+- Supabase cloud project `menusaas` (ref `lbljrdoqqdainbfvgqre`, eu-central-1, free plan). All 14 migrations applied (applied via the Supabase MCP connector, so the CLI's migration history table may not list them — use `supabase migration repair` before the first `supabase db push`).
+- Vercel project `menusaas` (team bossfawazt-2492s-projects), linked to the repo; pushes to `main` deploy to production. Production URL: https://menusaas-seven.vercel.app. Functions region: fra1.
+- Vercel env: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_SITE_URL, PAYMENT_PROVIDER=manual. No service-role key on Vercel (by design).
+- Still local-only: dev seed data. No payment gateway, SMTP or SMS provider connected.
 
 ## Phase status
 All 7 phases implemented (see IMPLEMENTATION_PLAN.md).
@@ -30,8 +32,8 @@ pnpm dev
 ```
 
 ## Open items / decisions needed from the owner
-1. **Supabase cloud project** for staging/production (free tier OK for pilot) — then `supabase db push`.
-2. **Vercel project + domain** and approval to deploy (not done; must not publish without approval).
+1. **Supabase Auth URL settings** (dashboard → Authentication → URL Configuration): Site URL `https://menusaas-seven.vercel.app`, redirect URL `https://menusaas-seven.vercel.app/**`. Without this, confirmation emails link to localhost.
+2. **First platform owner**: sign up on the site, then run `pnpm admin:grant <email> platform_owner` with the cloud service key (or insert into `platform_staff` via SQL).
 3. **SMTP provider** for verification/reset emails in production.
 4. **Payment gateway** account (Moyasar/Tap) if online subscription payment is wanted; until then bank transfer + manual confirmation.
 5. Legal review of `/privacy` and `/terms` drafts.
